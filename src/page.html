@@ -1,0 +1,123 @@
+<!doctype html>
+<!-- LXReelNib 0.1.0
+{{license}}
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src blob:; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>LXReelNib</title>
+<link rel="icon" href="{{favicon}}">
+<style>
+{{style}}
+</style>
+</head>
+<body data-loading="false">
+<header><div class="wrap bar">
+  <div class="brand">{{icon}}LXReelNib</div><span class="descriptor" data-t="title"></span>
+  <div class="spacer"></div>
+  <button id="help" class="plain" data-label="help"><i data-i="help"></i><span data-t="help"></span></button>
+  <div class="langs" role="group" data-label="language">
+    <button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button>
+  </div>
+  <button id="open" class="solid"><i data-i="folder"></i><span data-t="open"></span></button>
+  <input id="files" type="file" accept="audio/*,.m4a,.wav,.ogg,.flac,.mp3,.opus" hidden multiple>
+</div></header>
+<main class="wrap">
+  <div id="warning" role="alert" hidden></div>
+  <div id="notice" role="status" hidden><span></span><button data-label="dismiss" class="plain"><i data-i="close"></i></button></div>
+  <div class="desk">
+    <section class="player" data-label="playbar">
+      <div class="row top">
+        <button id="library"><i data-i="stack"></i><span data-t="library"></span><b id="fileCount"></b><i data-i="down"></i></button>
+        <span id="source"></span>
+      </div>
+      <h1 id="name"></h1>
+      <div id="hint"></div>
+      <div id="timeline">
+        <canvas aria-hidden="true"></canvas>
+        <div id="pins" aria-hidden="true"></div>
+        <div id="cursor"><b></b></div>
+        <div id="scale" aria-hidden="true"></div>
+        <input type="range" min="0" max="24" value="0" step="0.01" id="seek" data-label="seek">
+      </div>
+      <div class="row transport">
+        <button id="back" class="skip" data-label="back"><i data-i="back"></i></button>
+        <button id="play" aria-keyshortcuts="K" data-label="play"><i data-i="play"></i></button>
+        <button id="forward" class="skip" data-label="forward"><i data-i="forward"></i></button>
+        <div class="timer"><strong id="now"></strong><span id="end"></span></div>
+        <div class="spacer"></div>
+        <select id="speed" data-label="speed">
+          <option value=".5">0.5×</option><option value=".75">0.75×</option><option value="1" selected>1×</option>
+          <option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option>
+        </select>
+        <button id="mute" data-label="mute"><i data-i="sound"></i></button>
+      </div>
+      <button id="mark" disabled aria-keyshortcuts="M"><i data-i="mark"></i><span data-t="mark"></span><kbd>M</kbd></button>
+      <audio preload="auto"></audio>
+    </section>
+    <section class="panel editor" data-label="edit">
+      <div class="row">
+        <h2 data-t="edit"></h2><span id="stamp" class="stamp"></span>
+        <div class="spacer"></div>
+        <button id="undo" class="plain" hidden><i data-i="undo"></i><span data-t="undo"></span></button>
+        <button id="delete" class="plain" data-label="delete"><i data-i="delete"></i></button>
+      </div>
+      <div id="form">
+        <label for="tag" data-t="tag"></label>
+        <input id="tag" type="text" maxlength="40" data-ph="addTag" autocomplete="off">
+        <label for="note" data-t="note"></label>
+        <div class="noteBox"><textarea id="note" maxlength="500" data-ph="addNote"></textarea><small id="length"></small></div>
+      </div>
+      <p id="editorEmpty" data-t="emptyTip" hidden></p>
+    </section>
+    <section class="panel notebook" data-label="marks">
+      <div class="row booktop"><h2 data-t="marks"></h2><span id="count"></span><div class="spacer"></div>
+        <button id="export"><i data-i="export"></i><span data-t="export"></span></button>
+      </div>
+      <div class="search"><i data-i="search"></i><input id="search" type="search" data-ph="search" data-label="search" autocomplete="off"></div>
+      <div id="entries"></div>
+      <div class="foot"><i data-i="save"></i><span id="status"></span></div>
+    </section>
+  </div>
+  <footer>
+    <span><i data-i="lock"></i><span data-t="local"></span></span>
+    <span class="shortcuts"><kbd>K</kbd><span data-t="toggle"></span><kbd>←</kbd><kbd>→</kbd><span data-t="skip"></span></span>
+  </footer>
+</main>
+<dialog id="guideDialog" aria-labelledby="guideTitle">
+  <div class="row"><h2 id="guideTitle" data-t="guide"></h2><button class="close" data-label="close"><i data-i="close"></i></button></div>
+  <p data-t="how1"></p><p data-t="how2"></p><p data-t="how3"></p>
+  <h3 data-t="keys"></h3>
+  <div class="keyrow"><kbd>M</kbd><span data-t="mark"></span><kbd>K</kbd><span data-t="toggle"></span><kbd>← →</kbd><span data-t="skip"></span></div>
+</dialog>
+<dialog id="libraryDialog" aria-labelledby="libraryTitle">
+  <div class="row"><h2 id="libraryTitle" data-t="library"></h2><button class="close" data-label="close"><i data-i="close"></i></button></div>
+  <p data-t="fileHelp"></p>
+  <div id="tracks"></div>
+  <button class="solid" id="more"><i data-i="folder"></i><span data-t="open"></span></button>
+</dialog>
+<dialog id="exportDialog" aria-labelledby="exportTitle">
+  <div class="row"><h2 id="exportTitle" data-t="exportTitle"></h2><button class="close" data-label="close"><i data-i="close"></i></button></div>
+  <p data-t="exportHint"></p>
+  <label for="scope" data-t="scope"></label>
+  <select id="scope"><option value="current" data-t="current"></option><option value="all" data-t="all"></option></select>
+  <p id="total"></p>
+  <button class="format" id="md"><i data-i="export"></i><span>Markdown (.md)<small data-t="mdHint"></small></span></button>
+  <button class="format" id="csv"><i data-i="export"></i><span>CSV (.csv)<small data-t="csvHint"></small></span></button>
+</dialog>
+<div id="drop" data-t="drop" hidden></div>
+<div id="live" class="sr" role="status"></div>
+<script>
+{{core}}
+</script>
+<script>
+(() => {
+'use strict';
+const words = {{messages}};
+{{app}}
+})();
+</script>
+</body>
+</html>
