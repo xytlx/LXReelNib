@@ -1,8 +1,11 @@
 # LXReelNib
 
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 [English](README.md) · [Simplified Chinese](README.zh-CN.md)
 
-Mark moments in a local recording, add short notes, then jump back or export the bookmarks. LXReelNib 0.1.0 runs offline in a single desktop browser tab.
+Mark moments in a local recording, add short notes, then jump back or export the bookmarks. LXReelNib 0.1.1 runs offline in a single desktop browser tab.
 
 ![The English audio notebook with the practice waveform, bookmarks and editor](docs/preview.png)
 

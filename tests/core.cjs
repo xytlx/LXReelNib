@@ -65,7 +65,7 @@ test('two dictionaries have identical keys and placeholders',()=>{
 test('built page is reproducible with exact source icon and no remote dependencies',()=>{
   const root=path.resolve(__dirname,'..');
   const html=fs.readFileSync(path.join(root,'LXReelNib.html'),'utf8');
-  assert.ok(html.includes('MIT License') && html.includes('LXReelNib 0.1.0'));
+  assert.ok(html.includes('MIT License') && html.includes('LXReelNib 0.1.1'));
   assert.ok(html.includes(fs.readFileSync(path.join(root,'icon.svg'),'utf8').trim()));
   assert.doesNotMatch(html,/<(?:script|link|iframe|img)[^>]+(?:src|href)=["']https?:/i);
   assert.equal(require('../build.cjs')(),html);

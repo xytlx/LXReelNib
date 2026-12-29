@@ -234,7 +234,7 @@ function paint(){
   const ctx=canvas.getContext('2d');ctx.scale(dpr,dpr);
   const color=ctx.createLinearGradient(0,0,w,0);
   color.addColorStop(0,'#ac73eb');color.addColorStop(.34,'#d68eef');
-  color.addColorStop(.65,'#ff8e9e');color.addColorStop(1,'#ffb355');
+  color.addColorStop(.65,'#c79df6');color.addColorStop(1,'#a9c3f7');
   const peaks=active.peaks;
   const count=Math.floor(w/4.6);
   ctx.lineCap='round';ctx.lineWidth=2.65;ctx.strokeStyle=color;
@@ -324,8 +324,8 @@ function render(){
   clock();controls();paint();list();editor();status();
 }
 function tint(at) {
-  const palette=[['#f0e6fc','#663298','#c695ff'],['#f7e4f3','#8b336f','#f298d5'],
-    ['#fee7e4','#a22c47','#ff9399'],['#ffebd8','#92450e','#ffb564']];
+  const palette=[['#f0e6fc','#663298','#c695ff'],['#efe6f8','#6c3ca2','#caa5f4'],
+    ['#f2e9fd','#7534bf','#c9a1f6'],['#e7eefd','#1451cc','#abc4f7']];
   return palette[Math.min(3,Math.floor(4*at/active.duration))];
 }
 function stamp(el,mark) {
